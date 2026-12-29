@@ -1,32 +1,32 @@
-# Mithu — the parrot who tells folk tales in your room
+# Polly — the parrot who tells folk tales in your room
 
-**Mithu** is a spatial companion parrot for the **PICO Space Program (Build with AI)**,
-Native Spatial SDK track (Kotlin). He sits on his perch in your room, talks with you,
+**Polly** is a spatial companion parrot for the **PICO Space Program (Build with AI)**,
+Native Spatial SDK track (Kotlin). She sits on her perch in your room, talks with you,
 and builds each folk tale around you — the river, the moon, the mango tree appear as
-spatial props while he narrates. At the turning point of every tale, the listener
+spatial props while she narrates. At the turning point of every tale, the listener
 chooses what happens next, and the story branches.
 
-> Suno suno! Main Mithu hoon — Multan se aaya hua tota, kahaniyon ka shaukeen.
+> Suno suno! Main Polly hoon — Multan se aayi hui, kahaniyon ki shaukeen.
 
-## Why Mithu
+## Why Polly
 
 - **Proven formula:** Kinship (AI sheep + cultural storytelling) won 1st in a PICO
   WebSpatial track; "chatty parrot" AI companions already sell in the real market.
-  Mithu is that formula with a desi heart: Punjabi/Urdu folk tales, dadi ki kahaniyan.
+  Polly is that formula with a desi heart: Punjabi/Urdu folk tales, dadi ki kahaniyan.
 - **Spatial by nature:** the parrot lives in the room, props build the scene around
   the listener, choice orbs float within reach. The spatial feature is the product,
   not decoration.
 - **Honest by design:** named tales always come from the authored library and work
-  offline. AI chat (Groq) is labelled improvisation. Mithu never claims to be human
-  and admits what he doesn't know.
+  offline. AI chat (Groq) is labelled improvisation. Polly never claims to be human
+  and admits what she doesn't know.
 
 ## The tales (authored, offline, branching)
 
 | Tale | Hook | Choice moment |
 |---|---|---|
 | Heer and Ranjha | Punjab ki sab se mashhoor mohabbat | Song for Heer, or teach her the flute? |
-| The Clever Crow and the Mango Tree | Dadi ki kahani, a thirsty crow | Pebbles in the well, or ask Mithu? |
-| The Moon Who Lost Her Reflection | Gentle bedtime tale | Fish's story, or Mithu's song? |
+| The Clever Crow and the Mango Tree | Dadi ki kahani, a thirsty crow | Pebbles in the well, or ask Polly for a hint? |
+| The Moon Who Lost Her Reflection | Gentle bedtime tale | Fish's story, or Polly's song? |
 
 Every tale is a scene graph (`domain/Tales.kt`) validated by tests: every edge
 exists, every path can reach an ending, the engine can never skip a choice or
@@ -36,57 +36,37 @@ invent a scene.
 
 - **Spatial:** PICO Spatial SDK 6.2.8 — `MithuApplication` registers `mainApp` via
   `launch(::mainApp)`, `MainActivity : SpatialLaunchActivity`, `DefaultWindowContainer`
-  hosts `MithuScene`, which renders Mithu, his perch, scene props, and choice orbs
+  hosts `MithuScene`, which renders Polly, her perch, scene props, and choice orbs
   as spatial entities (`content/MithuScene.kt`, layout in `platform/SpatialIntegration.kt`).
-  Same proven launch pattern as ProofPipe.
+  Same proven launch pattern as ProofPipe. (Internal package and class names still
+  use the project's former name, Mithu.)
 - **Brain, two layers:** (1) authored offline intents (`domain/MithuBrain.kt`) —
   greetings, tale menu, tale-by-name, honest "samajh se bahar" fallback;
-  (2) Groq free-tier LLM chat in Mithu's voice when key + network exist, labelled
-  `Source.AI`. AI failure falls back to layer 1 and says so.
-- **Voice (planned):** PICO speech-to-text / Groq Whisper in, Android TTS out —
-  simple English with Roman Urdu phrases.
-- **3D model (planned):** Tripo-generated parrot (Pilot-perk credits) replaces the
-  procedural placeholder meshes; entity names are kept stable for animation code.
+  (2) Groq free-tier LLM chat in Polly's voice when key + network exist, labelled
+  as improvisation in the UI. Tales never go through the LLM.
+- **Voice:** Android `TextToSpeech` + `SpeechRecognizer` behind
+  `platform/VoiceIO.kt`, plus a tap-to-talk text fallback. PICO OS is AOSP-based;
+  verify TTS/ASR availability on device early (see `docs/DEVICE_CHECKLIST.md`).
+- **The bird:** code-built parrot (body/head/wings/tail/beak from SDK primitives —
+  no external model dependency), procedural head-bob/wing-flap/talk animation.
+  A GLB model can replace `content/ParrotBuilder.kt` later.
 
-## Web demo
+## Run it
 
-`demo/index.html` — a single-file demo that runs the **real** story engine and chat
-logic in the browser (same authored tales, branching, and offline intents as the
-Kotlin domain layer). Optional Groq key field for AI chat; the key stays in the tab
-and is never stored. The demo is labelled honestly: drawn parrot, named props —
-the 3D room is the headset build.
+**Browser demo (no headset):** open `demo/index.html` — a chat window with the same
+brain logic in JS: greetings, tale menu, branching tales with choice buttons.
+Use it to test the experience and record a concept video.
 
-## Project structure
+**On device:** open in Android Studio (AGP 8.7+, JDK 17), let it sync the PICO
+Spatial SDK from Maven Central, run the `app` configuration on a PICO 4 Ultra /
+PICO OS 6 device or the PICO emulator. Unit tests: `./gradlew test`.
 
-```
-app/src/main/java/com/mithu/
-  Main.kt                  spatial containers (DefaultWindowContainer + PicoTheme)
-  platform/
-    MithuApplication.kt    launch(::mainApp) registration
-    MainActivity.kt        SpatialLaunchActivity
-    SpatialIntegration.kt  room layout math (perch, props, choice orbs)
-  content/
-    MithuScene.kt          SpatialView: parrot, perch, props, choice orbs
-  domain/
-    Story.kt               Tale / Scene / Choice / Prop / Mood + validation
-    Tales.kt               the three authored tales
-    StoryEngine.kt         branching engine (pure logic, tested)
-    MithuBrain.kt          offline intents + Groq system prompt
-app/src/test/.../MithuLogicTest.kt
-demo/index.html            web demo (story engine + chat, Groq-ready)
-docs/                      MVP scope, teammate build steps
-```
+Optional Groq key: put `GROQ_API_KEY=...` in `local.properties` (never commit it).
+Without it, Polly stays fully offline with authored lines only.
 
-## Status — honest
+## Status
 
-- ✅ Domain logic, tales, engine, brain, tests, spatial scene code, web demo.
-- ⚠️ **Not yet run on the PICO emulator** (builder's PC is below emulator spec;
-  teammate/emulator testing is the next step — see `docs/TEAMMATE-BUILD-STEPS.md`).
-- ⚠️ Parrot is procedural placeholder meshes until the Tripo model lands.
-- ⚠️ Voice in/out is designed, not wired yet.
-
-## Build
-
-Android Studio with the PICO Spatial plugin; open the project, sync, run on the
-PICO emulator. Plugin/SDK versions in `gradle/libs.versions.toml` (Spatial SDK
-6.2.8) — align AGP/Kotlin with the Spatial template on first build.
+Hackathon MVP scaffold: brain + tales + tests + browser demo complete; spatial
+scene written against the documented SDK API (compile on first Android Studio
+sync — see `docs/DEVICE_CHECKLIST.md` for the first-run fix list). Roadmap and
+submission plan in `docs/`.
