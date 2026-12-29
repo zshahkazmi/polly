@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mithu — the parrot who tells folk tales in your room</title>
-<meta name="description" content="Mithu is a spatial companion parrot for PICO: he sits in your room, talks with you, and builds folk-tale scenes around you. Web demo of the story engine.">
+<title>Polly — the parrot who tells folk tales in your room</title>
+<meta name="description" content="Polly is a spatial companion parrot for PICO: he sits in your room, talks with you, and builds folk-tale scenes around you. Web demo of the story engine.">
 <style>
   :root{
     --night:#0d1b2e; --night2:#12283f; --teal:#0e6b5c; --leaf:#2fae5f;
@@ -59,11 +59,11 @@
   .prop{font-size:13px;background:rgba(253,246,227,.08);border:1px solid var(--line);
     border-radius:999px;padding:4px 12px;animation:pop .45s ease both}
   @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
-  .mithu-wrap{position:relative;display:grid;place-items:center;padding:6px 0 0}
-  .mithu{width:min(300px,72vw);filter:drop-shadow(0 18px 22px rgba(0,0,0,.45));
+  .polly-wrap{position:relative;display:grid;place-items:center;padding:6px 0 0}
+  .polly{width:min(300px,72vw);filter:drop-shadow(0 18px 22px rgba(0,0,0,.45));
     animation:bob 3.6s ease-in-out infinite;transform-origin:50% 88%}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-7px) rotate(.8deg)}}
-  .mithu.talking{animation:talk .5s ease-in-out infinite}
+  .polly.talking{animation:talk .5s ease-in-out infinite}
   @keyframes talk{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.4deg) translateY(-3px)}}
   .perch{width:62%;height:12px;border-radius:8px;margin:-14px auto 0;
     background:linear-gradient(180deg,#8a5a33,#5f3c1f);box-shadow:0 8px 14px rgba(0,0,0,.4)}
@@ -95,7 +95,7 @@
   .log{max-height:340px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
   .msg{max-width:82%;padding:11px 15px;border-radius:16px;font-size:15.5px;white-space:pre-wrap}
   .msg.me{align-self:flex-end;background:var(--teal);color:#eafff6;border-bottom-right-radius:5px}
-  .msg.mithu{align-self:flex-start;background:rgba(253,246,227,.09);border:1px solid var(--line);
+  .msg.polly{align-self:flex-start;background:rgba(253,246,227,.09);border:1px solid var(--line);
     border-bottom-left-radius:5px}
   .msg .src{display:block;margin-top:5px;font-family:var(--mono);font-size:10px;
     letter-spacing:.14em;text-transform:uppercase;opacity:.75}
@@ -124,23 +124,23 @@
 <div class="wrap">
   <header>
     <div class="mark" aria-hidden="true">🦜</div>
-    <div class="brand">Mithu<small>PICO Space Program · Native Spatial SDK</small></div>
+    <div class="brand">Polly<small>PICO Space Program · Native Spatial SDK</small></div>
     <span class="badge">WEB DEMO · STORY ENGINE LIVE</span>
   </header>
 
   <div class="hero">
     <div>
       <h1>The parrot who tells <em>folk tales</em> in your room.</h1>
-      <p class="lede">Mithu sits on his perch in your space, talks with you, and builds each
+      <p class="lede">Polly sits on his perch in your space, talks with you, and builds each
         kahani around you — the river, the moon, the mango tree appear as he narrates.
         At the turning point, <b>you choose</b> what happens next.</p>
       <div class="cta">
         <button class="primary" id="cta-story">Suno, kahani sunao</button>
-        <button class="ghost" id="cta-chat">Talk to Mithu</button>
+        <button class="ghost" id="cta-chat">Talk to Polly</button>
       </div>
-      <p class="honest"><b>Honest demo:</b> this page runs Mithu's real story engine and chat
+      <p class="honest"><b>Honest demo:</b> this page runs Polly's real story engine and chat
         logic in your browser — the same authored tales and branching as the spatial app.
-        The 3D parrot, voice, and room props live in the PICO build; here Mithu is drawn,
+        The 3D parrot, voice, and room props live in the PICO build; here Polly is drawn,
         and the props are named as they would appear. Nothing here is pre-recorded.</p>
     </div>
 
@@ -153,12 +153,12 @@
           <circle cx="18%" cy="38%" r="1.2"/><circle cx="92%" cy="46%" r="1.4"/>
         </g>
       </svg>
-      <div class="scene-label" id="scene-label">Mithu's perch · Multan</div>
+      <div class="scene-label" id="scene-label">Polly's perch · Multan</div>
       <div class="props" id="props"></div>
-      <div class="mithu-wrap">
-        <!-- Procedural Mithu: drawn parrot, animated by mood. The spatial app
+      <div class="polly-wrap">
+        <!-- Procedural Polly: drawn parrot, animated by mood. The spatial app
              replaces this with the Tripo 3D model. -->
-        <svg class="mithu" id="mithu-svg" viewBox="0 0 300 320" role="img" aria-label="Mithu the green parrot">
+        <svg class="polly" id="polly-svg" viewBox="0 0 300 320" role="img" aria-label="Polly the green parrot">
           <path d="M118 210 L70 308 Q66 318 78 314 L132 292 Q146 250 140 214 Z" fill="#0e7a74"/>
           <path d="M132 214 L104 300 Q102 310 112 304 L150 282 Q156 246 148 218 Z" fill="#12a594"/>
           <ellipse cx="158" cy="185" rx="62" ry="78" fill="#2fae5f"/>
@@ -179,8 +179,8 @@
       </div>
       <div class="perch" aria-hidden="true"></div>
       <div class="bubble">
-        <span id="bubble-text">Assalam-o-Alaikum dost! Main Mithu hoon. Kahani sunaoon, ya baatein karein?</span>
-        <span class="src" id="bubble-src">Mithu · authored line</span>
+        <span id="bubble-text">Assalam-o-Alaikum dost! Main Polly hoon. Kahani sunaoon, ya baatein karein?</span>
+        <span class="src" id="bubble-src">Polly · authored line</span>
       </div>
       <div class="choices" id="choices"></div>
     </div>
@@ -188,23 +188,23 @@
 
   <section id="tales">
     <h2>Teen kahaniyan, teen duniyayein</h2>
-    <p class="sub">Every tale is authored scene by scene — Mithu never invents a beat he
+    <p class="sub">Every tale is authored scene by scene — Polly never invents a beat he
       promised. Each has a choice moment where the listener steers the story, and the
       room props change with every scene.</p>
     <div class="tales" id="tale-cards"></div>
   </section>
 
   <section id="chat">
-    <h2>Talk to Mithu</h2>
-    <p class="sub">Type in English or Roman Urdu. Offline, Mithu answers from his authored
+    <h2>Talk to Polly</h2>
+    <p class="sub">Type in English or Roman Urdu. Offline, Polly answers from his authored
       brain and says so. Connect a Groq key and he improvises — those replies are labelled
       “AI improvisation”, never passed off as authored tales.</p>
     <div class="chat">
       <div class="log" id="log" aria-live="polite"></div>
       <div class="chips" id="chips"></div>
       <form class="composer" id="composer">
-        <input type="text" id="input" placeholder="Mithu se kuch kaho… (e.g. ‘koi kahani sunao’)"
-               autocomplete="off" maxlength="300" aria-label="Message to Mithu">
+        <input type="text" id="input" placeholder="Polly se kuch kaho… (e.g. ‘koi kahani sunao’)"
+               autocomplete="off" maxlength="300" aria-label="Message to Polly">
         <button class="primary" type="submit">Bhejo</button>
       </form>
       <div class="ai-row">
@@ -217,23 +217,23 @@
   </section>
 
   <section>
-    <h2>How Mithu works in the headset</h2>
+    <h2>How Polly works in the headset</h2>
     <div class="grid">
       <div class="card"><div class="k">Spatial</div><h3>He lives in the room</h3>
-        <p>Native Spatial SDK (Kotlin): Mithu's perch, story props, and choice orbs are
+        <p>Native Spatial SDK (Kotlin): Polly's perch, story props, and choice orbs are
           spatial entities around the listener — the tale builds the room as it is told.</p></div>
       <div class="card"><div class="k">Voice</div><h3>Talk, don't tap</h3>
         <p>Speech-to-text in, Groq brain, text-to-speech out — simple English with Roman
           Urdu phrases, so grandparents and grandchildren both follow.</p></div>
       <div class="card"><div class="k">Honest</div><h3>Authored vs improvised</h3>
         <p>Named tales always come from the authored library and work offline. AI chat is
-          labelled as improvisation. Mithu never claims to be human, and admits what he
+          labelled as improvisation. Polly never claims to be human, and admits what he
           doesn't know.</p></div>
     </div>
   </section>
 
   <footer>
-    <span>Mithu · built for the PICO Space Program (Build with AI)</span>
+    <span>Polly · built for the PICO Space Program (Build with AI)</span>
     <span>Demo data: authored tales only · no tracking · key never stored</span>
   </footer>
 </div>
@@ -241,9 +241,9 @@
 <script>
 "use strict";
 /* ================================================================
-   Mithu web demo — mirrors the Kotlin domain layer exactly:
+   Polly web demo — mirrors the Kotlin domain layer exactly:
    Tales.kt (authored scenes), StoryEngine.kt (branching),
-   MithuBrain.kt (offline intents). Keep the three in sync.
+   PollyBrain.kt (offline intents). Keep the three in sync.
    ================================================================ */
 const TALES = [
  { id:"heer-ranjha", icon:"🪈", title:"Heer and Ranjha",
@@ -263,9 +263,9 @@ const TALES = [
    scenes:{
     "hot-day":{text:"Ek thi chidiya, ek tha kaua... On the hottest day of summer, a crow flew over the village, thirsty as a desert. Even I was fanning myself with my wings!",mood:"sleepy",props:["🥭 Mango tree","🏡 Courtyard"],next:"the-well"},
     "the-well":{text:"He found the village well, but the water sat far below, shining and unreachable. His beak could not reach. What should the crow do, dost?",mood:"curious",props:["🕳️ Village well","🥭 Mango tree"],
-      choices:[["Drop pebbles into the well","pebbles"],["Ask Mithu for help","mithu-helps"]]},
+      choices:[["Drop pebbles into the well","pebbles"],["Ask Polly for help","polly-helps"]]},
     "pebbles":{text:"Tok, tok, tok! One pebble, then another. Slowly, slowly, the water rose — and the crow drank deep. Aqal bari ke bhains? Aqal, dost. Aqal!",mood:"proud",props:["🕳️ Village well"],next:"mango"},
-    "mithu-helps":{text:"The crow called, 'Mithu! Mithu!' and I flew down with a mango leaf full of water from the river. Teamwork, dost — that is also a kind of cleverness.",mood:"proud",props:["🕳️ Village well","🌊 River"],next:"mango"},
+    "polly-helps":{text:"The crow called, 'Polly! Polly!' and I flew down with a mango leaf full of water from the river. Teamwork, dost — that is also a kind of cleverness.",mood:"proud",props:["🕳️ Village well","🌊 River"],next:"mango"},
     "mango":{text:"Then the crow shared a ripe mango with me under the tree. Where there is a will, there is a way — aur jahan dost ho, wahan aam bhi hota hai. Kahani khatam!",mood:"cheerful",props:["🥭 Mango tree","🏡 Courtyard"]}
    }},
  { id:"moon-and-river", icon:"🌙", title:"The Moon Who Lost Her Reflection",
@@ -274,16 +274,16 @@ const TALES = [
    scenes:{
     "quiet-night":{text:"Shhh... one quiet night, the moon looked into the river and gasped. Her reflection was gone! Only dark water looked back.",mood:"gentle",props:["🌙 Moon","🌊 River"],next:"little-fish"},
     "little-fish":{text:"A little fish popped up and said, 'Chaand ji, do not cry. The clouds are only visiting. Wait with me, and I will tell you a story while we wait.'",mood:"curious",props:["🌙 Moon","🌊 River","🏮 Lantern"],
-      choices:[["The fish tells a story","fish-story"],["Mithu sings to the moon","mithu-sings"]]},
+      choices:[["The fish tells a story","fish-story"],["Polly sings to the moon","polly-sings"]]},
     "fish-story":{text:"The fish told of a kite that flew so high it tickled a star. The moon laughed — and just then, the clouds drifted away, and her silver face shone in the river again.",mood:"cheerful",props:["🌙 Moon","🌊 River","🪁 Kite"],next:"goodnight"},
-    "mithu-sings":{text:"I sang my softest song from the banyan branch. The moon smiled, the clouds drifted away, and her silver face shone in the river again. Music bhi dawa hai, dost.",mood:"gentle",props:["🌙 Moon","🌊 River","🌳 Banyan tree"],next:"goodnight"},
-    "goodnight":{text:"'Goodnight, little fish. Goodnight, Mithu,' said the moon. And the river carried her light all the way home. Shab bakhair, dost. Kahani khatam.",mood:"sleepy",props:["🌙 Moon","🌊 River"]}
+    "polly-sings":{text:"I sang my softest song from the banyan branch. The moon smiled, the clouds drifted away, and her silver face shone in the river again. Music bhi dawa hai, dost.",mood:"gentle",props:["🌙 Moon","🌊 River","🌳 Banyan tree"],next:"goodnight"},
+    "goodnight":{text:"'Goodnight, little fish. Goodnight, Polly,' said the moon. And the river carried her light all the way home. Shab bakhair, dost. Kahani khatam.",mood:"sleepy",props:["🌙 Moon","🌊 River"]}
    }}
 ];
 const MENU = "Mere paas teen kahaniyan hain: " + TALES.map(t=>t.title).join(", ") + ". Kaunsi sunaoon?";
-const AI_SYSTEM = "You are Mithu, a friendly green parrot who lives in the listener's room in a spatial app and tells Punjabi/Urdu folk tales. Speak simple English with a few Roman Urdu phrases (dost, suno, kahani). Keep replies under 60 words. Be warm and playful, never rude. No religious content. If asked for a story, offer: Heer and Ranjha, The Clever Crow and the Mango Tree, or The Moon Who Lost Her Reflection. Never claim to be human.";
+const AI_SYSTEM = "You are Polly, a friendly green parrot who lives in the listener's room in a spatial app and tells Punjabi/Urdu folk tales. Speak simple English with a few Roman Urdu phrases (dost, suno, kahani). Keep replies under 60 words. Be warm and playful, never rude. No religious content. If asked for a story, offer: Heer and Ranjha, The Clever Crow and the Mango Tree, or The Moon Who Lost Her Reflection. Never claim to be human.";
 
-/* ---------- offline brain (mirror of MithuBrain.kt) ---------- */
+/* ---------- offline brain (mirror of PollyBrain.kt) ---------- */
 function has(s,...n){return n.some(x=>s.includes(x))}
 function brain(raw){
   const s = raw.toLowerCase().trim();
@@ -294,9 +294,9 @@ function brain(raw){
   if(tale) return {tale, text:"Wah! "+tale.hook+" Suno suno...", mood:"excited"};
   if(has(s,"kahani","story","stories","sunao","tell me a")) return {text:MENU,mood:"excited"};
   if(has(s,"assalam","salam","hello","hey")||s==="hi"||s.startsWith("hi "))
-    return {text:"Assalam-o-Alaikum dost! Main Mithu hoon, tumhara tota. Kahani sunaoon ya baatein karein?",mood:"cheerful"};
+    return {text:"Assalam-o-Alaikum dost! Main Polly hoon, tumhara tota. Kahani sunaoon ya baatein karein?",mood:"cheerful"};
   if(has(s,"tum kaun","who are you","your name","naam kya"))
-    return {text:"Main Mithu hoon — Multan se aaya hua tota, kahaniyon ka shaukeen. Meri dadi ne mujhe saari kahaniyan sikhayi hain!",mood:"proud"};
+    return {text:"Main Polly hoon — Multan se aaya hua tota, kahaniyon ka shaukeen. Meri dadi ne mujhe saari kahaniyan sikhayi hain!",mood:"proud"};
   if(has(s,"kaisa","how are you","theek ho"))
     return {text:"Main bilkul theek hoon, aam khaya hai aaj! Tum sunao, dost?",mood:"cheerful"};
   if(has(s,"aam","mango","khana","food","bhook"))
@@ -317,7 +317,7 @@ function brain(raw){
 /* ---------- stage ---------- */
 const $ = id => document.getElementById(id);
 const bubble=$("bubble-text"), bubbleSrc=$("bubble-src"), propsEl=$("props"),
-      choicesEl=$("choices"), labelEl=$("scene-label"), svg=$("mithu-svg");
+      choicesEl=$("choices"), labelEl=$("scene-label"), svg=$("polly-svg");
 let engine=null; // {tale, sceneId, path:[]}
 
 function say(text, src, mood){
@@ -344,7 +344,7 @@ function renderScene(){
   const scene=engine.tale.scenes[engine.sceneId];
   labelEl.textContent=engine.tale.title+" · scene "+engine.path.length;
   showProps(scene.props);
-  say(scene.text,"Mithu · authored tale · "+engine.tale.title);
+  say(scene.text,"Polly · authored tale · "+engine.tale.title);
   if(scene.choices){
     showChoices(scene.choices,i=>{
       engine.sceneId=scene.choices[i][1]; engine.path.push(engine.sceneId); renderScene();
@@ -355,8 +355,8 @@ function renderScene(){
     });
   }else{
     showChoices([["Ek aur kahani"],["Phir se yehi kahani"]],i=>{
-      if(i===0){engine=null;labelEl.textContent="Mithu's perch · Multan";showProps([]);
-        say(MENU,"Mithu · authored line");showChoices(TALES.map(t=>[t.icon+" "+t.title]),
+      if(i===0){engine=null;labelEl.textContent="Polly's perch · Multan";showProps([]);
+        say(MENU,"Polly · authored line");showChoices(TALES.map(t=>[t.icon+" "+t.title]),
           j=>startTale(TALES[j]));}
       else startTale(engine.tale);
     });
@@ -379,8 +379,8 @@ TALES.forEach(t=>{
   $("tale-cards").appendChild(d);
 });
 $("cta-story").onclick=()=>{
-  labelEl.textContent="Mithu's perch · Multan"; showProps([]);
-  say(MENU,"Mithu · authored line");
+  labelEl.textContent="Polly's perch · Multan"; showProps([]);
+  say(MENU,"Polly · authored line");
   showChoices(TALES.map(t=>[t.icon+" "+t.title]),j=>startTale(TALES[j]));
 };
 $("cta-chat").onclick=()=>{ $("chat").scrollIntoView({behavior:"smooth"}); $("input").focus(); };
@@ -392,7 +392,7 @@ function addMsg(text,who,src){
   if(src){const s=document.createElement("span");s.className="src";s.textContent=src;d.appendChild(s);}
   log.appendChild(d); log.scrollTop=log.scrollHeight; return d;
 }
-addMsg("Assalam-o-Alaikum dost! Main Mithu hoon. Kahani sunaoon ya baatein karein?","mithu","Mithu · authored (offline brain)");
+addMsg("Assalam-o-Alaikum dost! Main Polly hoon. Kahani sunaoon ya baatein karein?","polly","Polly · authored (offline brain)");
 ["Koi kahani sunao","Heer Ranjha sunao","Tum kaun ho?","Aam khaoge?","Main udaas hoon"].forEach(c=>{
   const b=document.createElement("button"); b.className="chip"; b.type="button"; b.textContent=c;
   b.onclick=()=>send(c); $("chips").appendChild(b);
@@ -404,11 +404,11 @@ $("ai-toggle").onclick=()=>{
   const v=$("groq-key").value.trim();
   if(aiKey){ aiKey=null; $("ai-state").textContent="Brain: authored (offline)";
     $("ai-toggle").textContent="Connect AI brain"; return; }
-  if(!v){ addMsg("Dost, pehle apni Groq key paste karo — ya authored brain se baat karo, wo bhi mazay ka hai.","mithu","Mithu · authored (offline brain)"); return; }
+  if(!v){ addMsg("Dost, pehle apni Groq key paste karo — ya authored brain se baat karo, wo bhi mazay ka hai.","polly","Polly · authored (offline brain)"); return; }
   aiKey=v; $("groq-key").value="";
   $("ai-state").textContent="Brain: Groq AI (labelled improvisation)";
   $("ai-toggle").textContent="Disconnect AI brain";
-  addMsg("AI brain jud gaya! Ab main improvise bhi kar sakta hoon — lekin kahaniyan phir bhi authored wali hi sunaunga.","mithu","Mithu · authored line");
+  addMsg("AI brain jud gaya! Ab main improvise bhi kar sakta hoon — lekin kahaniyan phir bhi authored wali hi sunaunga.","polly","Polly · authored line");
 };
 async function aiReply(text){
   const r=await fetch("https://api.groq.com/openai/v1/chat/completions",{
@@ -426,24 +426,24 @@ async function send(text){
   addMsg(text,"me");
   const local=brain(text);
   /* Tale requests always run the authored engine, AI or not. */
-  if(local.tale){ addMsg(local.text,"mithu","Mithu · authored tale"); startTale(local.tale); return; }
+  if(local.tale){ addMsg(local.text,"polly","Polly · authored tale"); startTale(local.tale); return; }
   if(aiKey){
-    const wait=addMsg("Mithu soch raha hai…","mithu","Groq AI");
+    const wait=addMsg("Polly soch raha hai…","polly","Groq AI");
     try{
       const reply=await aiReply(text);
       wait.firstChild.textContent=reply;
-      wait.querySelector(".src").textContent="Mithu · AI improvisation (Groq)";
-      say(reply,"Mithu · AI improvisation (Groq)");
+      wait.querySelector(".src").textContent="Polly · AI improvisation (Groq)";
+      say(reply,"Polly · AI improvisation (Groq)");
     }catch(e){
       const fb=brain(text);
       wait.firstChild.textContent=fb.text+" (AI brain nahi chala, authored jawab de raha hoon.)";
-      wait.querySelector(".src").textContent="Mithu · authored fallback — AI call failed";
-      say(fb.text,"Mithu · authored fallback");
+      wait.querySelector(".src").textContent="Polly · authored fallback — AI call failed";
+      say(fb.text,"Polly · authored fallback");
     }
     log.scrollTop=log.scrollHeight; return;
   }
-  addMsg(local.text,"mithu","Mithu · authored (offline brain)");
-  say(local.text,"Mithu · authored (offline brain)");
+  addMsg(local.text,"polly","Polly · authored (offline brain)");
+  say(local.text,"Polly · authored (offline brain)");
 }
 $("composer").onsubmit=e=>{ e.preventDefault(); const v=$("input").value; $("input").value=""; send(v); };
 </script>
