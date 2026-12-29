@@ -15,5 +15,5 @@ dependencyResolutionManagement {
         maven { url = uri("https://artifact.bytedance.com/repository/Volcengine") }
     }
 }
-rootProject.name = "Mithu"
+rootProject.name = "Polly"
 include(":app")
