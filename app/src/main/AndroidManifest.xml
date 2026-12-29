@@ -7,14 +7,14 @@
       meta-data below declares the default spatial window (id "Main",
       1600x900) that PICO OS creates.
       INTERNET is for the Groq brain/voice calls; RECORD_AUDIO is for
-      talk-to-Mithu voice input. Both are requested at runtime.
+      talk-to-Polly voice input. Both are requested at runtime.
     -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <application
         android:name=".platform.MithuApplication"
-        android:label="Mithu"
+        android:label="Polly"
         android:theme="@style/Theme.SpatialApp">
         <activity
             android:name=".platform.MainActivity"
