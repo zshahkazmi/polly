@@ -8,6 +8,8 @@ chooses what happens next, and the story branches.
 
 > Suno suno! Main Polly hoon — Multan se aayi hui, kahaniyon ki shaukeen.
 
+Demo video: https://youtu.be/ZwpuJ86fyHo
+
 ## Why Polly
 
 - **Proven formula:** Kinship (AI sheep + cultural storytelling) won 1st in a PICO
